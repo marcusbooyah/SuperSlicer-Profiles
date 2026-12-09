@@ -39,7 +39,7 @@ $RepoDir = $PSScriptRoot
 # Profile folders mirrored from SuperSlicer (deletions included).
 $ProfileFolders = @('filament', 'print', 'printer', 'physical_printer', 'sla_print', 'sla_material', 'ui_layout', 'vendor')
 # Top-level files copied as-is.
-$TopLevelFiles = @('SuperSlicer.ini', 'SuperSlicer.ini.bak', 'SuperSlicer-gcodeviewer.ini', 'SuperSlicer-gcodeviewer.ini.bak')
+$TopLevelFiles = @('SuperSlicer.ini', 'SuperSlicer-gcodeviewer.ini')
 # Keys blanked out before anything is committed (the repo is public).
 $SecretKeys = @('printhost_apikey', 'printhost_password', 'printhost_user', 'printhost_cafile')
 
@@ -90,7 +90,7 @@ foreach ($folder in $ProfileFolders) {
         continue
     }
 
-    $roboArgs = @($src, $dst, '/MIR', '/NJH', '/NJS', '/NDL', '/NP', '/R:1', '/W:1')
+    $roboArgs = @($src, $dst, '/MIR', '/NJH', '/NJS', '/NDL', '/NP', '/R:1', '/W:1', '/XF', '*.bak')
     if ($DryRun) { $roboArgs += '/L' }
     $out = & robocopy @roboArgs
     if ($LASTEXITCODE -ge 8) { throw "robocopy failed for $folder (exit $LASTEXITCODE):`n$($out -join "`n")" }
